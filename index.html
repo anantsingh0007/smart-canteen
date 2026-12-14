@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Canteen | Food Waste Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <a href="#home" class="logo">
+            🍽️ Smart Canteen
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#add-data">Add Data</a></li>
+            <li><a href="#mathematics">Matrix Analysis</a></li>
+            <li><a href="#analytics">Analytics</a></li>
+            <li><a href="#history">History</a></li>
+        </ul>
+
+        <a href="#add-data" class="nav-button">
+            Get Started →
+        </a>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <header class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                ENGINEERING MATHEMATICS PROJECT
+            </span>
+
+            <h1>
+                Let's Use Some Maths
+                <span>in Our Canteen!</span>
+            </h1>
+
+            <p>
+                What if mathematics could help us reduce food wastage?
+                Track food preparation, calculate consumption and
+                discover how matrices can make our canteen more sustainable.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#dashboard" class="primary-button">
+                    Explore Dashboard →
+                </a>
+
+                <a href="#mathematics" class="secondary-button">
+                    Explore Mathematics
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+            <div class="visual-card">
+
+                <div class="visual-icon">🥗</div>
+
+                <h3>Every Meal Matters</h3>
+
+                <p>Measure today. Reduce tomorrow.</p>
+
+                <div class="formula-box">
+
+                    <span>A − B = W</span>
+
+                    <small>
+                        Preparation − Consumption = Wastage
+                    </small>
+
+                </div>
+
+                <div class="visual-bottom">
+                    🌱 Towards a zero-waste canteen
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard section" id="dashboard">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">OVERVIEW</span>
+
+            <h2>Your Canteen at a Glance</h2>
+
+            <p>
+                Understand food preparation, consumption and wastage.
+            </p>
+
+        </div>
+
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">🍱</div>
+
+                <h3>Total Food Prepared</h3>
+
+                <h2 id="totalPrepared">0</h2>
+
+                <p>Recorded quantity</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">🍽️</div>
+
+                <h3>Total Food Consumed</h3>
+
+                <h2 id="totalConsumed">0</h2>
+
+                <p>Recorded quantity</p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">🗑️</div>
+
+                <h3>Total Food Wasted</h3>
+
+                <h2 id="totalWasted">0</h2>
+
+                <p>Recorded quantity</p>
+
+            </div>
+
+
+            <div class="stat-card loss-card">
+
+                <div class="stat-icon">💰</div>
+
+                <h3>Estimated Financial Loss</h3>
+
+                <h2 id="totalLoss">₹0.00</h2>
+
+                <p>Estimated cost</p>
+
+            </div>
+
+        </div>
+
+
+        <p class="unit-note">
+            Note: Quantities are displayed separately for kg, litres
+            and pieces to avoid mixing different measurements.
+        </p>
+
+    </section>
+
+
+    <!-- ADD DATA -->
+
+    <section class="add-data section" id="add-data">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">DATA COLLECTION</span>
+
+            <h2>Add Canteen Data</h2>
+
+            <p>
+                Enter daily food preparation and consumption details.
+            </p>
+
+        </div>
+
+
+        <div class="form-container">
+
+            <form id="foodForm">
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="date">Date</label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="foodItem">Food Item</label>
+
+                        <input
+                            type="text"
+                            id="foodItem"
+                            placeholder="e.g. Rice, Chapati, Dal"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="prepared">Quantity Prepared</label>
+
+                        <input
+                            type="number"
+                            id="prepared"
+                            placeholder="Enter quantity"
+                            min="0"
+                            step="any"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="consumed">Quantity Consumed</label>
+
+                        <input
+                            type="number"
+                            id="consumed"
+                            placeholder="Enter quantity"
+                            min="0"
+                            step="any"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="unit">Measurement Unit</label>
+
+                        <select id="unit" required>
+
+                            <option value="kg">Kilograms (kg)</option>
+
+                            <option value="litres">Litres</option>
+
+                            <option value="pieces">Pieces</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cost">
+                            Cost per Unit (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="cost"
+                            placeholder="Enter cost"
+                            min="0"
+                            step="any"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="submit-button">
+
+                    + Add Food Record
+
+                </button>
+
+                <p id="formMessage" class="form-message"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- MATHEMATICS -->
+
+    <section class="matrix-section section" id="mathematics">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">ENGINEERING MATHEMATICS</span>
+
+            <h2>The Mathematics Behind Food Waste</h2>
+
+            <p>
+                Using matrices to understand food preparation,
+                consumption and financial loss.
+            </p>
+
+        </div>
+
+
+        <div class="formula-explanation">
+
+            <h3>Our Mathematical Formulas</h3>
+
+            <div class="formula-grid">
+
+                <div class="formula-item">
+
+                    <span>A</span>
+
+                    <h4>Preparation Matrix</h4>
+
+                    <p>Food quantities prepared.</p>
+
+                </div>
+
+
+                <div class="formula-item">
+
+                    <span>B</span>
+
+                    <h4>Consumption Matrix</h4>
+
+                    <p>Food quantities consumed.</p>
+
+                </div>
+
+
+                <div class="formula-item">
+
+                    <span>W = A − B</span>
+
+                    <h4>Wastage Matrix</h4>
+
+                    <p>Difference between preparation and consumption.</p>
+
+                </div>
+
+
+                <div class="formula-item highlight-formula">
+
+                    <span>L = W × C</span>
+
+                    <h4>Financial Loss Matrix</h4>
+
+                    <p>Wastage multiplied by cost per unit.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="matrix-container">
+
+
+            <div class="matrix-card">
+
+                <h3>Preparation Matrix (A)</h3>
+
+                <div id="preparationMatrix" class="matrix-output">
+                    No data available yet.
+                </div>
+
+            </div>
+
+
+            <div class="matrix-card">
+
+                <h3>Consumption Matrix (B)</h3>
+
+                <div id="consumptionMatrix" class="matrix-output">
+                    No data available yet.
+                </div>
+
+            </div>
+
+
+            <div class="matrix-card">
+
+                <h3>Wastage Matrix (W = A − B)</h3>
+
+                <div id="wastageMatrix" class="matrix-output">
+                    No data available yet.
+                </div>
+
+            </div>
+
+
+            <div class="matrix-card financial-matrix-card">
+
+                <h3>Financial Loss Matrix (W × C)</h3>
+
+                <div id="financialLossMatrix" class="matrix-output">
+                    No data available yet.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="matrix-note">
+
+            <strong>Remember:</strong>
+
+            W = A − B
+
+            <br>
+
+            Financial Loss = W × C
+
+            <br>
+
+            The website calculates the financial loss using
+            matrix multiplication for each date and measurement unit.
+
+        </div>
+
+    </section>
+
+
+    <!-- ANALYTICS -->
+
+    <section class="analytics section" id="analytics">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">VISUAL ANALYSIS</span>
+
+            <h2>Food Waste Analytics</h2>
+
+            <p>
+                Visualise the relationship between food preparation,
+                consumption and wastage.
+            </p>
+
+        </div>
+
+
+        <div class="charts-container">
+
+
+            <div class="chart-card">
+
+                <h3>Prepared vs Consumed</h3>
+
+                <div class="chart-wrapper">
+
+                    <canvas id="comparisonChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <h3>Food Wastage Distribution</h3>
+
+                <div class="chart-wrapper">
+
+                    <canvas id="wastageChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+
+    <section class="history-section section" id="history">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">RECORDS</span>
+
+            <h2>Your Food Data History</h2>
+
+            <p>
+                View the food records entered into the system.
+            </p>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Food Item</th>
+
+                        <th>Prepared</th>
+
+                        <th>Consumed</th>
+
+                        <th>Wasted</th>
+
+                        <th>Financial Loss</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="historyTable">
+
+                    <tr>
+
+                        <td colspan="7">
+                            No records available yet.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>🍽️ Smart Canteen</h2>
+
+        <p>Let's Use Some Maths in Our Canteen!</p>
+
+        <p>Engineering Mathematics Project | Jain University</p>
+
+        <div class="footer-line"></div>
+
+        <p>
+            Made with mathematics and a vision for sustainability.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
